@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Eksperimen GitHub Pages — website statis modern, responsif, dan gratis.">
+  <title>GitHub Pages Lab — Dari Kode Menjadi Website</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.055);
+      --line: rgba(255,255,255,.11);
+      --text: #f4f6ff;
+      --muted: #a5aec5;
+      --blue: #8bb8ff;
+      --cyan: #71e0d0;
+      --purple: #b9a1ff;
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 14% 8%, rgba(77,111,214,.22), transparent 34rem),
+        radial-gradient(ellipse at 90% 30%, rgba(60,191,174,.12), transparent 30rem),
+        var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(11,16,32,.78);
+      backdrop-filter: blur(18px);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; color: #091222;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 8px 28px rgba(113,224,208,.2);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 11px 17px; font-size: 14px; font-weight: 650;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); border-color: rgba(139,184,255,.55); }
+    .button-primary {
+      color: #081323; border: 0;
+      background: linear-gradient(110deg, var(--cyan), var(--blue));
+      box-shadow: 0 12px 34px rgba(113,224,208,.16);
+    }
+    .button-primary:hover { background: linear-gradient(110deg, #9bf1e4, #a5c9ff); }
+    .menu-toggle { display: none; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; }
+    .hero { padding: 104px 0 88px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 58px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 12px; border: 1px solid rgba(113,224,208,.22);
+      border-radius: 999px; color: #b8f5eb; background: rgba(113,224,208,.07);
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(113,224,208,.12); }
+    h1 { margin: 22px 0 20px; max-width: 690px; font-size: clamp(42px, 6vw, 70px); line-height: 1.04; letter-spacing: -.065em; }
+    .gradient-text { color: transparent; background: linear-gradient(100deg, #a4f2e5 5%, #9dc2ff 54%, #c4b1ff); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 570px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 22px; color: #77839e; font-size: 12px; }
+    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .orb {
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(113,224,208,.2), rgba(139,184,255,.12), rgba(185,161,255,.16));
+      filter: blur(2px); box-shadow: 0 0 100px rgba(91,139,222,.13);
+    }
+    .code-card {
+      position: relative; width: min(100%, 430px); padding: 20px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(27,38,65,.94), rgba(15,22,41,.94));
+      box-shadow: 0 30px 90px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
+      transform: rotate(2deg);
+    }
+    .window-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); color: #8290ad; font-size: 12px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #ff7e86; }
+    .dots i:nth-child(2) { background: #f5c66c; } .dots i:nth-child(3) { background: #71d8ae; }
+    .code { padding: 20px 4px 7px; font: 13px/2.05 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #d7e2fa; }
+    .code .muted-code { color: #7585a6; } .code .tag { color: #8ce6d7; } .code .attr { color: #a9c6ff; } .code .value { color: #e5b9ff; }
+    .float-chip {
+      position: absolute; display: flex; align-items: center; gap: 9px;
+      padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(21,30,52,.92); box-shadow: 0 12px 34px rgba(0,0,0,.24);
+      color: #dce6fb; font-size: 12px; font-weight: 650;
+    }
+    .float-chip svg { width: 17px; height: 17px; color: var(--cyan); }
+    .chip-one { top: 36px; right: -8px; } .chip-two { bottom: 30px; left: -14px; }
+    .section { padding: 76px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .kicker { color: var(--cyan); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 10px 0 12px; font-size: clamp(29px, 4vw, 43px); line-height: 1.15; letter-spacing: -.045em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature {
+      min-height: 210px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .feature:hover { transform: translateY(-5px); border-color: rgba(139,184,255,.35); }
+    .icon-box { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: rgba(139,184,255,.12); color: var(--blue); }
+    .icon-box svg { width: 21px; height: 21px; }
+    .feature h3 { margin: 19px 0 7px; font-size: 17px; letter-spacing: -.02em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+      background: rgba(255,255,255,.035);
+    }
+    .step { padding: 26px; position: relative; }
+    .step + .step { border-left: 1px solid var(--line); }
+    .step-num { color: var(--cyan); font: 700 12px ui-monospace, monospace; }
+    .step h3 { margin: 12px 0 7px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .cta-panel {
+      padding: 42px; border: 1px solid rgba(139,184,255,.2); border-radius: 26px;
+      background: radial-gradient(ellipse at 90% 0%, rgba(113,224,208,.13), transparent 45%), linear-gradient(120deg, rgba(57,82,139,.22), rgba(255,255,255,.035));
+      display: flex; align-items: center; justify-content: space-between; gap: 25px;
+    }
+    .cta-panel h2 { margin-top: 0; font-size: clamp(25px, 3vw, 34px); }
+    .cta-panel p { margin: 0; color: var(--muted); }
+    footer { padding: 28px 0 38px; border-top: 1px solid rgba(255,255,255,.08); color: #7f8ba5; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-inner strong { color: #c9d4eb; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 800px) {
+      .hero { padding: 76px 0 55px; } .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .visual { min-height: 340px; } .code-card { width: min(88%, 430px); }
+      .features { grid-template-columns: 1fr 1fr; } .steps { grid-template-columns: 1fr; }
+      .step + .step { border-left: 0; border-top: 1px solid var(--line); }
+      .cta-panel { align-items: flex-start; flex-direction: column; padding: 30px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 1120px); } .nav { height: 66px; }
+      .menu-toggle { display: inline-flex; } .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 65px; left: 0; right: 0;
+        padding: 18px 22px 22px; background: #111a2e; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 17px;
+      }
+      .nav-links.open { display: flex; }
+      h1 { font-size: clamp(40px, 12vw, 57px); }
+      .hero-copy { font-size: 15px; } .visual { min-height: 300px; }
+      .code-card { padding: 15px; } .code { font-size: 11px; }
+      .chip-one { right: -2px; top: 15px; } .chip-two { left: -3px; bottom: 12px; }
+      .features { grid-template-columns: 1fr; } .feature { min-height: auto; }
+      .section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#beranda" aria-label="GitHub Pages Lab beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5 12 2l7 3.5v13L12 22l-7-3.5v-13Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 9 3.5 2 3.5-2M12 11v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>GitHub Pages <span style="color:#8bb8ff">Lab</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#fitur">Keunggulan</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#mulai">Mulai eksplorasi</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/hujarmigambar1-cyber/github-pages-demo" target="_blank" rel="noopener">Lihat repository <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Eksperimen web pertama</div>
+          <h1>Dari baris kode menjadi <span class="gradient-text">website nyata.</span></h1>
+          <p class="hero-copy">Selamat datang di GitHub Pages Lab. Sebuah ruang eksperimen untuk membangun, menerbitkan, dan mengembangkan website langsung dari repository GitHub — sederhana, cepat, dan tanpa mengelola server.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#fitur">Jelajahi fitur <span aria-hidden="true">↓</span></a>
+            <a class="button" href="https://github.com/hujarmigambar1-cyber/github-pages-demo" target="_blank" rel="noopener">Buka di GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note">HTML · CSS · JavaScript · Hosting statis</p>
+        </div>
+        <div class="visual" aria-label="Ilustrasi kode website">
+          <div class="orb"></div>
+          <div class="code-card">
+            <div class="window-head"><span class="dots"><i></i><i></i><i></i></span><span>index.html</span><span>HTML</span></div>
+            <div class="code">
+              <div><span class="muted-code">&lt;!doctype html&gt;</span></div>
+              <div><span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="value">"id"</span><span class="tag">&gt;</span></div>
+              <div>&nbsp;&nbsp;<span class="tag">&lt;head&gt;</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Ide jadi nyata<span class="tag">&lt;/title&gt;</span></div>
+              <div>&nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span></div>
+              <div>&nbsp;&nbsp;<span class="tag">&lt;body&gt;</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="value">Hello, World!</span><span class="tag">&lt;/h1&gt;</span></div>
+              <div>&nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span></div>
+              <div><span class="tag">&lt;/html&gt;</span></div>
+            </div>
+          </div>
+          <div class="float-chip chip-one"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Siap dipublikasikan</div>
+          <div class="float-chip chip-two"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m-9-9h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Tanpa server sendiri</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Kenapa GitHub Pages?</div>
+          <h2>Fokus berkarya. Urusan hosting dibuat sederhana.</h2>
+          <p>Untuk website statis, kita tidak perlu menyewa VPS atau mengurus konfigurasi server. Simpan file website di repository, lalu publikasikan.</p>
+        </div>
+        <div class="features">
+          <article class="feature reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Publikasi praktis</h3><p>Website dapat diterbitkan dari branch repository tanpa menyiapkan server web sendiri.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.8"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21" stroke="currentColor" stroke-width="1.8"/></svg></div>
+            <h3>Terhubung dengan Git</h3><p>Setiap perubahan kode bisa dilacak melalui commit dan riwayat repository.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 6.5h.01M6 6.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Responsif</h3><p>Bangun tampilan yang nyaman dibuka melalui komputer, tablet, maupun ponsel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cara-kerja">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Alur sederhana</div>
+          <h2>Tiga langkah menuju website online.</h2>
+          <p>Alur dasar GitHub Pages yang akan kita praktikkan bersama.</p>
+        </div>
+        <div class="steps reveal">
+          <article class="step"><div class="step-num">01 / SIMPAN</div><h3>Buat file website</h3><p>Mulai dari <code>index.html</code>, lalu tambahkan CSS, JavaScript, dan aset yang diperlukan.</p></article>
+          <article class="step"><div class="step-num">02 / AKTIFKAN</div><h3>Atur GitHub Pages</h3><p>Pilih repository, branch <code>main</code>, dan folder sumber publikasi.</p></article>
+          <article class="step"><div class="step-num">03 / TERBITKAN</div><h3>Akses website</h3><p>GitHub menyediakan alamat website yang bisa dibagikan kepada siapa saja.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mulai">
+      <div class="wrap">
+        <div class="cta-panel reveal">
+          <div><div class="kicker">Langkah berikutnya</div><h2>Punya ide? Mari wujudkan di web.</h2><p>Repository ini adalah titik awal eksperimen kita dengan GitHub Pages.</p></div>
+          <a class="button button-primary" href="https://github.com/hujarmigambar1-cyber/github-pages-demo" target="_blank" rel="noopener">Kunjungi repository <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span><strong>GitHub Pages Lab</strong> · Eksperimen website statis</span>
+      <span>Dibuat dengan HTML, CSS, dan JavaScript.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Buka navigasi');
+      menuToggle.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
